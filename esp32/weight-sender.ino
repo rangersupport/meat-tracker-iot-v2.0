@@ -3,7 +3,7 @@
  * Sends weight data to Netlify Next.js API
  * 
  * Hardware: ESP32 + HX711 Load Cell Amplifier
- * Target API: comercializadoracasablanca.com
+ * Target API: iot.comercializadoracasablanca.com
  */
 
 #include <WiFi.h>
@@ -15,7 +15,7 @@ const char* ssid = "YOUR_WIFI_SSID";           // Replace with your WiFi name
 const char* password = "YOUR_WIFI_PASSWORD";    // Replace with your WiFi password
 
 // API Configuration
-const char* apiUrl = "https://comercializadoracasablanca.com/api/weight";
+const char* apiUrl = "https://iot.comercializadoracasablanca.com/api/weight";
 const char* apiKey = "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6";
 const char* scaleId = "CASABLANCA_SCALE_01";    // Unique identifier for this scale
 
