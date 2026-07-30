@@ -36,7 +36,7 @@ export async function GET() {
     const { data: rows, error } = await supabase
       .from("weight_transactions")
       .select("*")
-      .order("received_at", { ascending: false })
+      .order("processed_at", { ascending: false })
       .limit(100)
 
     if (error) {
@@ -48,11 +48,11 @@ export async function GET() {
     }
 
     const logs = (rows || []).map((row) => ({
-      weight: Number(row.weight_kg ?? row.weight ?? 0),
+      weight: Number(row.weight ?? 0),
       scaleId: row.scale_id ?? "UNKNOWN",
-      timestamp: row.device_timestamp ?? row.received_at ?? new Date().toISOString(),
-      receivedAt: row.received_at ?? new Date().toISOString(),
-      type: row.type ?? null,
+      timestamp: row.processed_at ?? new Date().toISOString(),
+      receivedAt: row.processed_at ?? new Date().toISOString(),
+      type: row.transaction_type ?? null,
       transactionId: row.id,
     }))
 
@@ -74,7 +74,7 @@ export async function GET() {
 
 /**
  * ESP32 webhook: insert into weight_transactions, return transaction_id.
- * Body: { "weight": number, "scaleId": string, "type": "IN" | ... }
+ * Body: { "weight": number, "scaleId": string, "type": "IN" | ... } → stored as transaction_type
  */
 export async function POST(request) {
   try {
@@ -115,10 +115,10 @@ export async function POST(request) {
     const supabase = createSupabaseForWeightApi()
 
     const insertRow = {
-      weight_kg: w,
+      weight: w,
       scale_id: scale,
-      type: movementType,
-      received_at: new Date().toISOString(),
+      transaction_type: movementType,
+      processed_at: new Date().toISOString(),
     }
 
     const { data, error } = await supabase
@@ -134,7 +134,7 @@ export async function POST(request) {
           success: false,
           error: "Database error",
           message: error.message,
-          hint: "Table weight_transactions should include weight_kg, scale_id, type, received_at (adjust names to match your Supabase schema).",
+          hint: "Table weight_transactions must have: weight, scale_id, transaction_type, processed_at.",
         },
         { status: 500 },
       )

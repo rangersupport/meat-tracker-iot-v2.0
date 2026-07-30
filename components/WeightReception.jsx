@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useState } from "react"
 import { getSupabaseBrowserClient, SupabaseConfigError } from "@/lib/supabase"
 
-/** Column that links a weight row to `inventory_batches`; null means not assigned yet. */
-const ASSIGNMENT_FK = "batch_id"
+/** Column that links a weight row to a product; null means not assigned yet. */
+const ASSIGNMENT_FK = "product_id"
 
 function formatDate(iso) {
   if (!iso) return "—"
@@ -52,7 +52,7 @@ export default function WeightReception() {
         .from("weight_transactions")
         .select("*")
         .is(ASSIGNMENT_FK, null)
-        .order("received_at", { ascending: false })
+        .order("processed_at", { ascending: false })
         .limit(10)
 
       const { data, error: qErr } = await q
@@ -176,7 +176,7 @@ export default function WeightReception() {
                   <td className="px-4 py-3 text-slate-300">{row.scale_id ?? "—"}</td>
                   <td className="px-4 py-3">
                     <span className="rounded-md bg-slate-700/80 px-2 py-0.5 text-xs font-medium text-slate-200">
-                      {row.type ?? "—"}
+                      {row.transaction_type ?? row.type ?? "—"}
                     </span>
                   </td>
                   <td className="px-4 py-3 font-mono text-xs text-slate-400">{row.id ?? "—"}</td>
