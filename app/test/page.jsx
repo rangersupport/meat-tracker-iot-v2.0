@@ -1,8 +1,10 @@
 "use client"
 
+import { useState } from 'react'
+
 export default function TestPage() {
-  const [result, setResult] = React.useState("")
-  const [loading, setLoading] = React.useState(false)
+  const [result, setResult] = useState("")
+  const [loading, setLoading] = useState(false)
 
   const sendWeight = async () => {
     try {
